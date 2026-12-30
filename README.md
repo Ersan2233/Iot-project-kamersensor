@@ -4,6 +4,8 @@ Een Internet of Things (IoT) project met twee ESP32-sensorstations: één voor *
 
 **Website:** https://esp-sensorstation.alwaysdata.net/
 
+**Dashboard key (wachtwoord van de website):** `8e140f823616154a2ee23a15d0b798758ac5453cc88948a09ce80038dc84d7f2`
+
 ## Auteurs
 
 * **Ensar Isci**
@@ -168,11 +170,16 @@ const char* WIFI_PASSWORD = "VUL-WIFI-WACHTWOORD-IN";  // <--- 2
 const char* API_KEY = "VUL-API-KEY-HUIS-1-IN";         // <--- 3
 ```
 
-`HUIS_NUMMER` staat al goed: `1` voor Huis 1 en `2` voor Huis 2. Elk huis heeft een eigen API-key.
+`HUIS_NUMMER` staat al goed: `1` voor Huis 1 en `2` voor Huis 2. Elk huis heeft een eigen API-key:
+
+| Huis | API-key |
+| ----- | ----- |
+| Huis 1 | `1ea52b1eb253f68030ccc1f570a6ef397c3489e5f8b20c63dcb6ccbcede6f683` |
+| Huis 2 | `4dbb45c7777294e7c21d6c84c026e069e56cc86342b8324e6ca228a9a8c09082` |
 
 De ESP32 werkt alleen met 2,4 GHz-wifi. Wifi waarbij je met een gebruikersnaam moet inloggen, wordt niet ondersteund.
 
-> **Zet nooit een ingevulde versie op GitHub.** Vraag de API-keys en de dashboard key aan de auteurs.
+> **Zet je wifi-wachtwoord nooit op GitHub.**
 
 ### 4. Uploaden
 
@@ -228,4 +235,4 @@ Huis 1 meldt zich als `esp32-1` en Huis 2 als `esp32-2`.
 1. **Buckconverter:** stel hem met een multimeter af op **5,0V** voordat je de ESP32 aansluit. Sluit nooit 12V aan op de ESP32.
 2. **USB en 12V:** gebruik ze niet tegelijk zolang de buckconverter de ESP32 voedt. Moet het toch voor een test, maak dan eerst de draad van `OUT+` naar de ESP32 los en laat GND verbonden.
 3. **Datasignaal van de ledstrip:** de ESP32 stuurt 3,3V, terwijl de WS2811 officieel 5V verwacht. Houd de datadraad kort. Bij storingen of lange kabels is een levelshifter van 3,3V naar 5V aanbevolen.
-4. **Keys en wachtwoorden:** zet ze nooit in deze repository. Is een key toch openbaar geweest, vervang hem dan, want hij blijft zichtbaar in de geschiedenis van GitHub.
+4. **Keys:** de keys in deze README horen bij dit schoolproject. Wie ze heeft, kan inloggen op het dashboard en metingen naar de website sturen. Vervang ze als het station echt in gebruik blijft.
