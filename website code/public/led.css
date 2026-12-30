@@ -1,0 +1,27 @@
+.led{margin:20px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.led-kop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.led-doel{display:flex;border:1px solid #466078;border-radius:9px;overflow:hidden}
+.led-doel label{cursor:pointer}.led-doel input{position:absolute;opacity:0}
+.led-doel span{display:block;padding:9px 14px;font-size:13px;color:var(--muted)}
+.led-doel label+label span{border-left:1px solid #466078}
+.led-doel input:checked+span{background:#2a4a60;color:var(--fg)}
+.led-doel input:focus-visible+span{outline:2px solid var(--a);outline-offset:-2px}
+.led-schakel{display:inline-flex;align-items:center;gap:12px;margin:22px 0 6px;cursor:pointer;font-weight:650;min-height:44px}
+.led-schakel input{position:absolute;opacity:0}
+.led-knop{width:54px;height:30px;border-radius:15px;background:#33495c;position:relative;transition:background .15s;flex:none}
+.led-knop::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .15s}
+.led-schakel input:checked+.led-knop{background:var(--a)}
+.led-schakel input:checked+.led-knop::after{transform:translateX(24px)}
+.led-schakel input:focus-visible+.led-knop{outline:2px solid #fff;outline-offset:3px}
+.led-kleur label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.led-kleur input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;border-radius:14px;cursor:pointer;touch-action:pan-y;background:linear-gradient(90deg,#f00,#ff0 16.7%,#0f0 33.3%,#0ff 50%,#00f 66.7%,#f0f 83.3%,#f00)}
+.led-kleur input:disabled{opacity:.28;cursor:not-allowed}
+.led-kleur input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.led-kleur input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:transparent;border:4px solid #fff;box-shadow:0 0 0 2px #0b131d}
+.led-kleur input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:transparent;border:4px solid #fff;box-shadow:0 0 0 2px #0b131d}
+.led-huizen{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.led-huizen li{display:grid;grid-template-columns:22px auto 1fr;align-items:center;gap:10px;font-size:13px}
+.led-huizen .led-stip{width:20px;height:20px;min-height:0;margin:0}.led-tekst{color:var(--muted)}
+.led-uitleg{font-size:13px;margin:18px 0 0;max-width:75ch}.led-uitleg .g{color:#6fe39b}.led-uitleg .o{color:#ffb057}.led-uitleg .r{color:#ff8a8a}
+@media(max-width:780px){.led{padding:18px 16px}.led-huizen{grid-template-columns:1fr}.led-doel{width:100%}.led-doel label{flex:1;text-align:center}.led-doel span{padding:12px 6px}}
+@media(prefers-reduced-motion:reduce){.led-knop,.led-knop::after{transition:none}}

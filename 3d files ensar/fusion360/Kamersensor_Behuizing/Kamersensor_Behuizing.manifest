@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Ensar Isci & Ersan Ascioglu",
+  "description": {
+    "": "Bouwt de kamersensor-behuizing (voet, bovenbak, deksel) als parametrisch model"
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
