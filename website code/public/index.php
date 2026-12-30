@@ -27,9 +27,9 @@ try {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Sensorstation | Twee huizen</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="stylesheet" href="led.css?v=1">
-<?php if($ok): ?><script defer src="dashboard.js?v=2"></script><script defer src="led.js?v=1"></script><?php endif; ?>
+<?php if($ok): ?><script defer src="dashboard.js?v=3"></script><script defer src="led.js?v=1"></script><?php endif; ?>
 </head>
 <body>
 <div class="app">
@@ -58,7 +58,7 @@ try {
 <section class="graph-section"><div class="graph-heading"><div><div class="eyebrow">VERGELIJKING</div><h2>Metingen door de tijd</h2></div><div class="controls"><label>Periode <select id="hours"><option value="1">1 uur</option><option value="6">6 uur</option><option value="24">24 uur</option><option value="72">3 dagen</option><option value="168">7 dagen</option><option value="720" selected>30 dagen</option><option value="2160">3 maanden</option><option value="8760">1 jaar</option><option value="87600">Alles</option></select></label><label>Waarden <select id="kind"><option value="all">Alle</option><option value="real">Echt</option><option value="test">Test</option></select></label><a id="csv" href="export.php?hours=720&kind=all" class="button">Download CSV</a></div></div>
 <div class="legend"><label><input type="checkbox" class="toggle" value="esp32-1" checked><span class="dot a"></span> Huis 1</label><label><input type="checkbox" class="toggle" value="esp32-2" checked><span class="dot b"></span> Huis 2</label></div>
 <?php foreach([['temperature','Temperatuur','°C'],['light','Lichtsterkte','lux'],['eco2','Geschatte CO₂','ppm']] as $metric): ?>
-<article class="graph"><div class="graph-title"><h3><?=esc($metric[1])?></h3><small><?=esc($metric[2])?></small></div><svg id="graph-<?=esc($metric[0])?>" viewBox="0 0 800 230" aria-label="Grafiek <?=esc($metric[1])?>" role="img"></svg><div id="info-<?=esc($metric[0])?>" class="note">Wachten op gegevens ...</div></article>
+<article class="graph"><div class="graph-title"><h3><?=esc($metric[1])?></h3><small><?=esc($metric[2])?></small></div><div class="stats" id="stats-<?=esc($metric[0])?>"></div><div class="plot"><svg id="graph-<?=esc($metric[0])?>" viewBox="0 0 800 290" tabindex="0" aria-label="Grafiek <?=esc($metric[1])?>, gebruik de pijltjes om waarden af te lezen" role="img"></svg><div class="tip" id="tip-<?=esc($metric[0])?>" hidden></div></div><div id="info-<?=esc($metric[0])?>" class="note">Wachten op gegevens ...</div></article>
 <?php endforeach; ?>
 <p class="footnote">eCO₂ van ENS160 is een geschatte CO₂-equivalentwaarde, geen rechtstreekse CO₂-meting. De status betreft de laatste ontvangst, niet de werking van elke sensor. De site ververst iedere 30 seconden.</p>
 </section></main>
